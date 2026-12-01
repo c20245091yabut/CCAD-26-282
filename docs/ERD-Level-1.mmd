@@ -1,0 +1,61 @@
+erDiagram
+    SUPPLIERS ||--o{ INGREDIENTS : supplies
+    INGREDIENTS ||--o{ INVENTORY_BATCHES : is_used_by
+    WAREHOUSES ||--o{ INVENTORY_BATCHES : stores
+    INVENTORY_BATCHES ||--o{ QUALITY_INSPECTIONS : receives
+    INSPECTORS ||--o{ QUALITY_INSPECTIONS : conducts
+
+    SUPPLIERS {
+        bigint supplier_id PK
+        varchar supplier_name
+    }
+
+    INGREDIENTS {
+        bigint ingredient_id PK
+        bigint supplier_id FK
+        varchar ingredient_code UK
+        varchar ingredient_name
+    }
+
+    WAREHOUSES {
+        bigint warehouse_id PK
+        varchar warehouse_name UK
+    }
+
+    INVENTORY_BATCHES {
+        bigint batch_id PK
+        bigint ingredient_id FK
+        bigint warehouse_id FK
+        varchar batch_number UK
+        decimal quantity_kg
+        decimal unit_cost
+        date expiry_date
+        decimal total_batch_value
+        varchar quality_status
+    }
+
+    INSPECTORS {
+        bigint inspector_id PK
+        varchar full_name
+        varchar email UK
+        varchar phone_number
+        varchar position
+        varchar status
+    }
+
+    QUALITY_INSPECTIONS {
+        bigint inspection_id PK
+        bigint batch_id FK
+        bigint inspector_id FK
+        varchar inspector_name
+        date inspection_date
+        varchar quality_status
+        text remarks
+    }
+
+    USERS {
+        bigint id PK
+        varchar name
+        varchar email UK
+        varchar password
+    }

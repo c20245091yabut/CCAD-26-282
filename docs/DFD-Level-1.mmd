@@ -1,0 +1,67 @@
+flowchart LR
+    User["AUTHORIZED USER"]
+    Admin["SYSTEM ADMINISTRATOR"]
+
+    P1["1.0<br/>MANAGE SUPPLIERS"]
+    P2["2.0<br/>MANAGE INGREDIENTS"]
+    P3["3.0<br/>MANAGE WAREHOUSES"]
+    P4["4.0<br/>MANAGE INVENTORY BATCHES"]
+    P5["5.0<br/>MANAGE INSPECTORS"]
+    P6["6.0<br/>RECORD QUALITY INSPECTIONS"]
+    P7["7.0<br/>GENERATE DASHBOARD REPORTS"]
+
+    D1[("D1<br/>SUPPLIERS")]
+    D2[("D2<br/>INGREDIENTS")]
+    D3[("D3<br/>WAREHOUSES")]
+    D4[("D4<br/>INVENTORY BATCHES")]
+    D5[("D5<br/>INSPECTORS")]
+    D6[("D6<br/>QUALITY INSPECTIONS")]
+    D7[("D7<br/>USERS / SESSIONS")]
+
+    Admin -->|Supplier credentials| P1
+    Admin -->|Warehouse information| P3
+    Admin -->|Inspector details| P5
+    User -->|Ingredient information| P2
+    User -->|Batch transaction| P4
+    User -->|Inspection result| P6
+    User -->|Dashboard request| P7
+
+    P1 -->|Supplier data| D1
+    D1 -->|Supplier records| P1
+    P1 -->|Supplier confirmation| Admin
+
+    P2 -->|Ingredient data| D2
+    D1 -->|Available suppliers| P2
+    D2 -->|Ingredient records| P2
+    P2 -->|Ingredient confirmation| User
+
+    P3 -->|Warehouse data| D3
+    D3 -->|Warehouse records| P3
+    P3 -->|Warehouse confirmation| Admin
+
+    P4 -->|Batch data| D4
+    D2 -->|Ingredient records| P4
+    D3 -->|Warehouse records| P4
+    D4 -->|Batch records| P4
+    P4 -->|Batch confirmation| User
+
+    P5 -->|Inspector data| D5
+    D5 -->|Inspector records| P5
+    P5 -->|Inspector confirmation| Admin
+
+    P6 -->|Inspection data| D6
+    D4 -->|Batch records| P6
+    D5 -->|Active inspectors| P6
+    D6 -->|Inspection records| P6
+    P6 -->|Inspection confirmation| User
+
+    D4 -->|Batch statistics| P7
+    D6 -->|Inspection statistics| P7
+    D1 -->|Supplier count| P7
+    D2 -->|Ingredient count| P7
+    D3 -->|Warehouse count| P7
+    D5 -->|Active inspector count| P7
+    P7 -->|Dashboard totals and reports| User
+
+    User <-->|Login credentials| D7
+    Admin <-->|Login credentials| D7
