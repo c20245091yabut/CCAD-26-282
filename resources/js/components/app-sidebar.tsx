@@ -1,4 +1,3 @@
-import { NavFooter } from '@/components/nav-footer';
 import { NavMain } from '@/components/nav-main';
 import { NavUser } from '@/components/nav-user';
 import {
@@ -20,12 +19,9 @@ import {
     Warehouse,
     ClipboardCheck,
     ShieldCheck,
-    BookOpen,
-    Folder,
 } from 'lucide-react';
 import AppLogo from './app-logo';
 
-// Main Navigation
 const mainNavItems: NavItem[] = [
     {
         title: 'Dashboard',
@@ -64,29 +60,31 @@ const mainNavItems: NavItem[] = [
     },
 ];
 
-// Footer Navigation
-const footerNavItems: NavItem[] = [
-    {
-        title: 'Repository',
-        url: 'https://github.com/c20245091yabut/ccad-26-28',
-        icon: Folder,
-    },
-    {
-        title: 'Documentation',
-        url: 'https://laravel.com/docs/starter-kits',
-        icon: BookOpen,
-    },
-];
-
 export function AppSidebar() {
     return (
-        <Sidebar collapsible="icon" variant="inset">
-
-            {/* Sidebar Header */}
-            <SidebarHeader>
+        <Sidebar
+            collapsible="icon"
+            variant="inset"
+            className="
+                [--sidebar:#573923]
+                [--sidebar-foreground:#f8f1e7]
+                [--sidebar-primary:#dfbd81]
+                [--sidebar-primary-foreground:#573923]
+                [--sidebar-accent:#755238]
+                [--sidebar-accent-foreground:#fff8ed]
+                [--sidebar-border:#755238]
+                [--sidebar-ring:#dfbd81]
+            "
+        >
+            {/* SIDEBAR HEADER */}
+            <SidebarHeader className="border-b border-[#755238] px-3 py-4">
                 <SidebarMenu>
                     <SidebarMenuItem>
-                        <SidebarMenuButton size="lg" asChild>
+                        <SidebarMenuButton
+                            size="lg"
+                            asChild
+                            className="h-16 min-w-0 px-2 text-[#f8f1e7] hover:bg-[#755238] hover:text-white data-[state=open]:bg-[#755238]"
+                        >
                             <Link href="/dashboard" prefetch>
                                 <AppLogo />
                             </Link>
@@ -95,20 +93,15 @@ export function AppSidebar() {
                 </SidebarMenu>
             </SidebarHeader>
 
-            {/* Main Navigation */}
-            <SidebarContent>
+            {/* MAIN NAVIGATION */}
+            <SidebarContent className="px-2 py-4">
                 <NavMain items={mainNavItems} />
             </SidebarContent>
 
-            {/* Sidebar Footer */}
-            <SidebarFooter>
-                <NavFooter
-                    items={footerNavItems}
-                    className="mt-auto"
-                />
+            {/* SIDEBAR FOOTER */}
+            <SidebarFooter className="border-t border-[#755238] p-3">
                 <NavUser />
             </SidebarFooter>
-
         </Sidebar>
     );
 }
